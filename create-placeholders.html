@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur d'Images Placeholder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #FF6B35;
+            text-align: center;
+        }
+
+        .info {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #FF6B35;
+        }
+
+        button {
+            background: linear-gradient(135deg, #FF6B35, #FFA726);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        .progress {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .progress.show {
+            display: block;
+        }
+
+        canvas {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎨 Générateur d'Images Placeholder</h1>
+
+        <div class="info">
+            <strong>📝 Instructions:</strong>
+            <p>Cliquez sur le bouton ci-dessous pour générer automatiquement toutes les images placeholder pour votre
+                site restaurant.</p>
+            <p>Les images seront téléchargées dans votre dossier de téléchargements. Déplacez-les ensuite dans le
+                dossier <code>c:\Users\Dell\Desktop\az\</code></p>
+        </div>
+
+        <button onclick="generateAllImages()">🚀 Générer toutes les images</button>
+
+        <div class="progress" id="progress">
+            <strong>✅ Génération en cours...</strong>
+            <p id="status">Préparation...</p>
+        </div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <script>
+        const images = [
+            { name: 'hero-bg.jpg', width: 1920, height: 1080, text: 'Restaurant Godson', gradient: ['#1a1a1a', '#2d2d2d'], emoji: '🍕' },
+
+            // Appetizers
+            { name: 'appetizer-bruschetta.jpg', width: 800, height: 600, text: 'Bruschetta', gradient: ['#d32f2f', '#f44336'], emoji: '🍅' },
+            { name: 'appetizer-salad.jpg', width: 800, height: 600, text: 'Salade César', gradient: ['#388e3c', '#66bb6a'], emoji: '🥗' },
+            { name: 'appetizer-calamari.jpg', width: 800, height: 600, text: 'Calamars', gradient: ['#f57c00', '#ffb74d'], emoji: '🦑' },
+
+            // Pizzas
+            { name: 'pizza-margherita.jpg', width: 800, height: 600, text: 'Margherita', gradient: ['#c62828', '#e53935'], emoji: '🍕' },
+            { name: 'pizza-regina.jpg', width: 800, height: 600, text: 'Regina', gradient: ['#ad1457', '#ec407a'], emoji: '🍕' },
+            { name: 'pizza-quattro.jpg', width: 800, height: 600, text: 'Quattro Formaggi', gradient: ['#f9a825', '#fdd835'], emoji: '🧀' },
+
+            // Burgers
+            { name: 'burger-classic.jpg', width: 800, height: 600, text: 'Classic Burger', gradient: ['#6d4c41', '#8d6e63'], emoji: '🍔' },
+            { name: 'burger-bacon.jpg', width: 800, height: 600, text: 'Bacon Burger', gradient: ['#d84315', '#ff5722'], emoji: '🥓' },
+            { name: 'burger-veggie.jpg', width: 800, height: 600, text: 'Veggie Burger', gradient: ['#558b2f', '#7cb342'], emoji: '🥬' },
+
+            // Desserts
+            { name: 'dessert-lava-cake.jpg', width: 800, height: 600, text: 'Coulant Chocolat', gradient: ['#3e2723', '#5d4037'], emoji: '🍫' },
+            { name: 'dessert-tiramisu.jpg', width: 800, height: 600, text: 'Tiramisu', gradient: ['#795548', '#a1887f'], emoji: '☕' },
+            { name: 'dessert-cheesecake.jpg', width: 800, height: 600, text: 'Cheesecake', gradient: ['#ffa726', '#ffb74d'], emoji: '🍰' },
+
+            // Drinks
+            { name: 'drinks-cocktails.jpg', width: 800, height: 600, text: 'Cocktails', gradient: ['#e91e63', '#f06292'], emoji: '🍹' },
+            { name: 'drinks-wine.jpg', width: 800, height: 600, text: 'Vins', gradient: ['#7b1fa2', '#9c27b0'], emoji: '🍷' },
+            { name: 'drinks-soft.jpg', width: 800, height: 600, text: 'Boissons', gradient: ['#0288d1', '#29b6f6'], emoji: '🥤' },
+
+            // Gallery
+            { name: 'gallery-interior-1.jpg', width: 800, height: 600, text: 'Intérieur', gradient: ['#424242', '#616161'], emoji: '🏠' },
+            { name: 'gallery-pizza.jpg', width: 800, height: 600, text: 'Pizza Artisanale', gradient: ['#d32f2f', '#f44336'], emoji: '🍕' },
+            { name: 'gallery-burger.jpg', width: 800, height: 600, text: 'Burger Gourmet', gradient: ['#6d4c41', '#8d6e63'], emoji: '🍔' },
+            { name: 'gallery-interior-2.jpg', width: 800, height: 600, text: 'Ambiance', gradient: ['#37474f', '#546e7a'], emoji: '✨' },
+            { name: 'gallery-food.jpg', width: 800, height: 600, text: 'Nos Plats', gradient: ['#f57c00', '#ff9800'], emoji: '🍽️' },
+            { name: 'gallery-dessert.jpg', width: 800, height: 600, text: 'Desserts', gradient: ['#5d4037', '#795548'], emoji: '🍰' },
+
+            // About
+            { name: 'restaurant-interior.jpg', width: 800, height: 600, text: 'Restaurant Godson', gradient: ['#263238', '#37474f'], emoji: '🏛️' }
+        ];
+
+        let currentIndex = 0;
+
+        function generateImage(config) {
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+
+            canvas.width = config.width;
+            canvas.height = config.height;
+
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, config.gradient[0]);
+            gradient.addColorStop(1, config.gradient[1]);
+
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Add overlay pattern
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            for (let i = 0; i < canvas.width; i += 40) {
+                for (let j = 0; j < canvas.height; j += 40) {
+                    ctx.fillRect(i, j, 20, 20);
+                }
+            }
+
+            // Add emoji
+            ctx.font = 'bold 120px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.fillText(config.emoji, canvas.width / 2, canvas.height / 2 - 40);
+
+            // Add text
+            ctx.font = 'bold 48px Arial';
+            ctx.fillStyle = 'white';
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+            ctx.shadowBlur = 10;
+            ctx.fillText(config.text, canvas.width / 2, canvas.height / 2 + 60);
+
+            // Add watermark
+            ctx.font = '20px Arial';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+            ctx.shadowBlur = 0;
+            ctx.fillText('Godson Restaurant', canvas.width / 2, canvas.height - 30);
+
+            // Download
+            canvas.toBlob(function (blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = config.name;
+                a.click();
+                URL.revokeObjectURL(url);
+            }, 'image/jpeg', 0.9);
+        }
+
+        function generateAllImages() {
+            const progress = document.getElementById('progress');
+            const status = document.getElementById('status');
+
+            progress.classList.add('show');
+            currentIndex = 0;
+
+            function generateNext() {
+                if (currentIndex < images.length) {
+                    const config = images[currentIndex];
+                    status.textContent = `Génération de ${config.name} (${currentIndex + 1}/${images.length})...`;
+
+                    generateImage(config);
+                    currentIndex++;
+
+                    setTimeout(generateNext, 500);
+                } else {
+                    status.innerHTML = `<strong>✅ Terminé!</strong><br>Toutes les ${images.length} images ont été générées.<br>Déplacez-les dans le dossier: <code>c:\\Users\\Dell\\Desktop\\az\\</code>`;
+                }
+            }
+
+            generateNext();
+        }
+    </script>
+</body>
+
+</html>

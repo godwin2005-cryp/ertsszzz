@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Godson - Restaurant de pizzas artisanales et burgers gourmets à Paris. Découvrez nos spécialités dans une ambiance chaleureuse.">
+    <meta name="keywords" content="restaurant, pizza, burger, Paris, Godson, cuisine, gastronomie">
+    <meta name="author" content="Godson Restaurant">
+    <title>Godson - Restaurant Pizza & Burger à Paris</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style-enhanced.css">
+</head>
+
+<body>
+    <!-- Header & Navigation -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#home" class="logo">GODSON</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Galerie</a></li>
+                <li><a href="#about">À Propos</a></li>
+                <li><a href="#location">Localisation</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <img src="hero-bg.jpg" alt="Restaurant Godson" class="hero-bg" id="heroBg">
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+            <p class="hero-subtitle">Bienvenue chez</p>
+            <h1 class="hero-title">GODSON</h1>
+            <p class="hero-description">
+                L'excellence de la pizza artisanale et du burger gourmet au cœur de Paris
+            </p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">Découvrir le Menu</a>
+                <a href="#contact" class="btn btn-outline">Réserver une Table</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu section" id="menu">
+        <div class="container">
+            <h2 class="section-title">Notre Menu</h2>
+
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all">Tout</button>
+                <button class="category-btn" data-category="entree">Entrées</button>
+                <button class="category-btn" data-category="pizza">Pizzas</button>
+                <button class="category-btn" data-category="burger">Burgers</button>
+                <button class="category-btn" data-category="dessert">Desserts</button>
+                <button class="category-btn" data-category="boisson">Boissons</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Entrées -->
+                <article class="menu-item fade-in" data-category="entree">
+                    <img src="appetizer-bruschetta.jpg" alt="Bruschetta" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Bruschetta Italienne</h3>
+                            <span class="menu-item-price">8€</span>
+                        </div>
+                        <p class="menu-item-description">
+                            Tomates fraîches, basilic, ail, huile d'olive sur pain grillé
+                        </p>
+                    </div>
+                </article>
+
+                <article class="menu-item fade-in" data-category="entree">
+                    <img src="appetizer-salad.jpg" alt="Salade César" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Salade César</h3>
+                            <span class="menu-item-price">10€</span>
+                        </div>
+                        <p class="menu-item-description">
+                            Poulet grillé, parmesan, croûtons, sauce César maison
+                        </p>
+                    </div>
+                </article>
+
+                <article class="menu-item fade-in" data-category="entree">
+                    <img src="appetizer-calamari.jpg" alt="Calamars Frits" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Calamars Frits</h3>
+                            <span class="menu-item-price">11€</span>
+                        </div>
+                        <p class="menu-item-description">
+                            Anneaux de calamars croustillants, citron, aïoli maison
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Pizza Items -->
+                <article class="menu-item fade-in" data-category="pizza">
+                    <img src="pizza-margherita.jpg" alt="Pizza Margherita" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Margherita</h3>
+                            <span class="menu-item-price">12€</span>
+                        </div>
+                        <p class="menu-item-description">
+                            Tomate San Marzano, mozzarella di bufala, basilic frais, huile d'olive extra vierge
+                        </p>
+                    </div>
+                </article>
+
+                <article class="menu-item fade-in" data-category="pizza">
+                    <img src="pizza-regina.jpg" alt="Pizza Regina" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Regina</h3>
+                            <span class="menu-item-price">14€</span>
+                        </div>
+                        <p class="menu-item-description">
+                            Tomate, mozzarella, jambon italien, champignons frais, olives noires
+                        </p>
+                    </div>
+                </article>
+
+                <article class="menu-item fade-in" data-category="pizza">
+                    <img src="pizza-quattro.jpg" alt="Pizza Quattro Formaggi" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Quattro Formaggi</h3>
+                            <span class="menu-item-price">15€</span>
+                        </div>
+                        <p class="menu-item-description">
+                            Mozzarella, gorgonzola, parmesan, chèvre, crème fraîche
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Burger Items -->
+                <article class="menu-item fade-in" data-category="burger">
+                    <img src="burger-classic.jpg" alt="Burger Classic" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Classic Godson</h3>
+                            <span class="menu-item-price">13€</span>
+                        </div>
+                        <p class="menu-item-description">
+                            Steak 180g, cheddar affiné, tomate, salade, oignons caramélisés, sauce maison
+                        </p>
+                    </div>
+                </article>
+
+                <article class="menu-item fade-in" data-category="burger">
+                    <img src="burger-bacon.jpg" alt="Burger Bacon" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Bacon Deluxe</h3>
+                            <span class="menu-item-price">15€</span>
+                        </div>
+                        <p class="menu-item-description">
+                            Double steak, bacon croustillant, cheddar, cornichons, sauce BBQ fumée
+                        </p>
+                    </div>
+                </article>
+
+                <article class="menu-item fade-in" data-category="burger">
+                    <img src="burger-veggie.jpg" alt="Burger Végétarien" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Veggie Supreme</h3>
+                            <span class="menu-item-price">12€</span>
+                        </div>
+                        <p class="menu-item-description">
+                            Steak végétal, avocat, tomate, roquette, oignons rouges, sauce au yaourt
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Desserts -->
+                <article class="menu-item fade-in" data-category="dessert">
+                    <img src="dessert-lava-cake.jpg" alt="Coulant au Chocolat" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Coulant au Chocolat</h3>
+                            <span class="menu-item-price">8€</span>
+                        </div>
+                        <p class="menu-item-description">
+                            Cœur coulant au chocolat noir, glace vanille, menthe fraîche
+                        </p>
+                    </div>
+                </article>
+
+                <article class="menu-item fade-in" data-category="dessert">
+                    <img src="dessert-tiramisu.jpg" alt="Tiramisu" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Tiramisu Maison</h3>
+                            <span class="menu-item-price">7€</span>
+                        </div>
+                        <p class="menu-item-description">
+                            Recette traditionnelle, mascarpone, café, cacao
+                        </p>
+                    </div>
+                </article>
+
+                <article class="menu-item fade-in" data-category="dessert">
+                    <img src="dessert-cheesecake.jpg" alt="Cheesecake" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Cheesecake New York</h3>
+                            <span class="menu-item-price">8€</span>
+                        </div>
+                        <p class="menu-item-description">
+                            Cheesecake crémeux, coulis de fruits rouges
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Boissons -->
+                <article class="menu-item fade-in" data-category="boisson">
+                    <img src="drinks-cocktails.jpg" alt="Cocktails" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Cocktails Maison</h3>
+                            <span class="menu-item-price">9€</span>
+                        </div>
+                        <p class="menu-item-description">
+                            Mojito, Spritz, Margarita - Demandez notre carte
+                        </p>
+                    </div>
+                </article>
+
+                <article class="menu-item fade-in" data-category="boisson">
+                    <img src="drinks-wine.jpg" alt="Vins" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Sélection de Vins</h3>
+                            <span class="menu-item-price">6€</span>
+                        </div>
+                        <p class="menu-item-description">
+                            Vins français et italiens, rouge, blanc, rosé - Au verre
+                        </p>
+                    </div>
+                </article>
+
+                <article class="menu-item fade-in" data-category="boisson">
+                    <img src="drinks-soft.jpg" alt="Boissons" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Boissons Fraîches</h3>
+                            <span class="menu-item-price">4€</span>
+                        </div>
+                        <p class="menu-item-description">
+                            Sodas, jus de fruits frais, limonade maison, thé glacé
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery section" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Notre Galerie</h2>
+            <p
+                style="text-align: center; color: var(--gray); margin-bottom: var(--spacing-lg); max-width: 600px; margin-left: auto; margin-right: auto;">
+                Découvrez l'ambiance chaleureuse de notre restaurant et nos créations culinaires
+            </p>
+
+            <div class="gallery-grid">
+                <div class="gallery-item" data-index="0">
+                    <img src="gallery-interior-1.jpg" alt="Intérieur du restaurant">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🔍</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-index="1">
+                    <img src="gallery-pizza.jpg" alt="Pizza artisanale">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🔍</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-index="2">
+                    <img src="gallery-burger.jpg" alt="Burger gourmet">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🔍</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-index="3">
+                    <img src="gallery-interior-2.jpg" alt="Ambiance restaurant">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🔍</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-index="4">
+                    <img src="gallery-food.jpg" alt="Plats variés">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🔍</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-index="5">
+                    <img src="gallery-dessert.jpg" alt="Desserts maison">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🔍</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <span class="lightbox-close" id="lightboxClose">&times;</span>
+            <button class="lightbox-nav lightbox-prev" id="lightboxPrev">❮</button>
+            <img src="" alt="" id="lightboxImage">
+            <button class="lightbox-nav lightbox-next" id="lightboxNext">❯</button>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>L'Histoire de Godson</h2>
+                    <p>
+                        Depuis notre ouverture au cœur de Paris, Godson s'est imposé comme une référence
+                        incontournable pour les amateurs de pizzas artisanales et de burgers gourmets.
+                    </p>
+                    <p>
+                        Notre passion pour les produits de qualité et notre savoir-faire traditionnel
+                        nous permettent de créer des plats exceptionnels qui raviront vos papilles.
+                    </p>
+
+                    <div class="about-features">
+                        <div class="feature">
+                            <div class="feature-icon">🍕</div>
+                            <div class="feature-text">
+                                <h3>Pâte Artisanale</h3>
+                                <p>Préparée quotidiennement avec des farines italiennes sélectionnées</p>
+                            </div>
+                        </div>
+
+                        <div class="feature">
+                            <div class="feature-icon">🥩</div>
+                            <div class="feature-text">
+                                <h3>Viandes Premium</h3>
+                                <p>Sélection rigoureuse de viandes françaises de première qualité</p>
+                            </div>
+                        </div>
+
+                        <div class="feature">
+                            <div class="feature-icon">🌿</div>
+                            <div class="feature-text">
+                                <h3>Produits Frais</h3>
+                                <p>Ingrédients frais livrés quotidiennement de nos producteurs locaux</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-image">
+                    <img src="restaurant-interior.jpg" alt="Intérieur du restaurant Godson" id="aboutImage">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location section" id="location">
+        <div class="container">
+            <h2 class="section-title">Nous Trouver</h2>
+
+            <div class="location-content">
+                <div class="location-info">
+                    <div class="info-card">
+                        <h3>📍 Adresse</h3>
+                        <p>123 Avenue des Champs-Élysées<br>75008 Paris, France</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>🕒 Horaires</h3>
+                        <p>
+                            Lundi - Jeudi: 11h30 - 23h00<br>
+                            Vendredi - Samedi: 11h30 - 00h00<br>
+                            Dimanche: 12h00 - 22h00
+                        </p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>📞 Contact</h3>
+                        <p>
+                            Téléphone: +33 1 23 45 67 89<br>
+                            Email: contact@godson-paris.fr
+                        </p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>🚇 Accès</h3>
+                        <p>
+                            Métro: Franklin D. Roosevelt (Lignes 1, 9)<br>
+                            Bus: 28, 42, 73, 80, 83
+                        </p>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.2916878819493!2d2.3059721156743406!3d48.86980097928746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66fec70fb1d8f%3A0x40b82c3688c9460!2sAvenue%20des%20Champs-%C3%89lys%C3%A9es%2C%20Paris%2C%20France!5e0!3m2!1sen!2s!4v1234567890123!5m2!1sen!2s"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Réservez Votre Table</h2>
+
+            <div class="contact-content">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nom complet</label>
+                        <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="votre@email.fr" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+33 6 12 34 56 78" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date et heure</label>
+                        <input type="datetime-local" id="date" name="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guests">Nombre de personnes</label>
+                        <input type="number" id="guests" name="guests" min="1" max="20" placeholder="2" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message (optionnel)</label>
+                        <textarea id="message" name="message" placeholder="Demandes spéciales, allergies..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        Confirmer la Réservation
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GODSON</h3>
+                    <p>
+                        L'excellence de la cuisine italienne et américaine au cœur de Paris.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">📘</a>
+                        <a href="#" class="social-link" aria-label="Instagram">📷</a>
+                        <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <a href="#home">Accueil</a>
+                    <a href="#menu">Menu</a>
+                    <a href="#gallery">Galerie</a>
+                    <a href="#about">À Propos</a>
+                    <a href="#location">Localisation</a>
+                    <a href="#contact">Contact</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Informations</h3>
+                    <p>123 Avenue des Champs-Élysées</p>
+                    <p>75008 Paris, France</p>
+                    <p>+33 1 23 45 67 89</p>
+                    <p>contact@godson-paris.fr</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Horaires</h3>
+                    <p>Lun - Jeu: 11h30 - 23h00</p>
+                    <p>Ven - Sam: 11h30 - 00h00</p>
+                    <p>Dimanche: 12h00 - 22h00</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Godson Restaurant Paris. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
